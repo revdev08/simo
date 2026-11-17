@@ -1,6 +1,6 @@
 import 'server-only'
 import { createAdminClient } from './supabase'
-import { getMpSubscription, isMpPlanKey, mpStatusToLocal, parseExternalReference, resolveMpPlan, validateMpSubscription, type MpPlanKey } from './mercadopago'
+import { addPlanPeriod, getMpSubscription, isMpPlanKey, mpStatusToLocal, parseExternalReference, resolveMpPlan, validateMpSubscription, type MpPlanKey } from './mercadopago'
 
 function inferPlan(subscription: Awaited<ReturnType<typeof getMpSubscription>>): MpPlanKey | null {
   for (const plan of ['mensual', 'semestral', 'desarrollador', 'semanal', 'anual'] as const) {
@@ -9,7 +9,8 @@ function inferPlan(subscription: Awaited<ReturnType<typeof getMpSubscription>>):
   return null
 }
 
-export async function syncMercadoPagoSubscription(mpPreapprovalId: string) {
+// `paidAt`: fecha de un cobro aprobado de esta suscripción (desde el webhook del pago)
+export async function syncMercadoPagoSubscription(mpPreapprovalId: string, options: { paidAt?: string | null } = {}) {
   const mpSubscription = await getMpSubscription(mpPreapprovalId)
   const supabase = createAdminClient()
   const { data: existing, error: existingError } = await supabase.from('subscriptions').select('*')
@@ -34,7 +35,19 @@ export async function syncMercadoPagoSubscription(mpPreapprovalId: string) {
     })
   }
 
-  const currentPeriodEnd = mpSubscription.next_payment_date ?? existing?.current_period_end ?? null
+  // El fin del periodo nunca retrocede: se toma la fecha más lejana entre la guardada, el próximo cobro que
+  // informa Mercado Pago y el periodo que cubre el último cobro exitoso. Mercado Pago a veces tarda en mover
+  // next_payment_date después de cobrar la renovación, y sin esto el usuario que ya pagó se quedaba sin acceso.
+  const lastChargedAt = mpSubscription.summarized?.last_charged_date ?? null
+  const candidates = [
+    existing?.current_period_end ?? null,
+    mpSubscription.next_payment_date ?? null,
+    lastChargedAt ? addPlanPeriod(lastChargedAt, plan) : null,
+    options.paidAt ? addPlanPeriod(options.paidAt, plan) : null,
+  ].filter((value): value is string => !!value && !Number.isNaN(new Date(value).getTime()))
+  const currentPeriodEnd = candidates.length
+    ? new Date(Math.max(...candidates.map((value) => new Date(value).getTime()))).toISOString()
+    : null
   const payload = {
     user_id: userId,
     plan_id: plan,
@@ -52,6 +65,7 @@ export async function syncMercadoPagoSubscription(mpPreapprovalId: string) {
 
   console.log('[MercadoPago Sync] Suscripción sincronizada', {
     userId, plan, status: payload.status, mpPreapprovalId, payerEmail: payload.mp_payer_email,
+    previousPeriodEnd: existing?.current_period_end ?? null, currentPeriodEnd,
   })
   return { ...payload, mpStatus: mpSubscription.status }
 }

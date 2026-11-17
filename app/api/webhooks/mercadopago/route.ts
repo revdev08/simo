@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { syncMercadoPagoSubscription } from '@/lib/syncMercadoPagoSubscription'
 import { createAdminClient } from '@/lib/supabase'
-import { getMpPayment, parseExternalReference } from '@/lib/mercadopago'
+import { getMpAuthorizedPayment, getMpPayment, parseExternalReference, preapprovalIdOfPayment } from '@/lib/mercadopago'
 
 type WebhookBody = {
   type?: string
@@ -78,6 +78,24 @@ export async function POST(req: Request) {
         : await supabase.from('orders').insert(orderPayload)
       if (orderResult.error) throw orderResult.error
 
+      // Cobro de renovación aprobado: se extiende el acceso de la suscripción
+      const preapprovalId = preapprovalIdOfPayment(payment)
+      if (payment.status === 'approved' && preapprovalId) {
+        await syncMercadoPagoSubscription(preapprovalId, { paidAt: payment.date_approved ?? null })
+      }
+
+      return NextResponse.json({ ok: true })
+    }
+
+    if (type === 'subscription_authorized_payment' || type === 'authorized_payment') {
+      const authorized = await getMpAuthorizedPayment(dataId)
+      if (!authorized.preapproval_id) return NextResponse.json({ ok: true, ignored: true })
+      let paidAt: string | null = null
+      if (authorized.payment?.status === 'approved' && authorized.payment.id) {
+        const payment = await getMpPayment(String(authorized.payment.id)).catch(() => null)
+        if (payment?.status === 'approved') paidAt = payment.date_approved ?? null
+      }
+      await syncMercadoPagoSubscription(authorized.preapproval_id, { paidAt })
       return NextResponse.json({ ok: true })
     }
 

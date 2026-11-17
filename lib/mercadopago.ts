@@ -28,6 +28,8 @@ export type MpPreapproval = {
   payer_email?: string
   next_payment_date?: string
   reason?: string
+  // Resumen de cobros que Mercado Pago mantiene en la suscripción
+  summarized?: { last_charged_date?: string | null; charged_quantity?: number | null }
   auto_recurring?: {
     frequency?: number
     frequency_type?: string
@@ -42,6 +44,33 @@ export type MpPayment = {
   external_reference?: string
   transaction_amount?: number
   payer?: { email?: string }
+  date_approved?: string | null
+  metadata?: { preapproval_id?: string | null }
+  point_of_interaction?: { transaction_data?: { subscription_id?: string | null } }
+}
+
+// Cobro recurrente de una suscripción (aviso «subscription_authorized_payment»)
+export type MpAuthorizedPayment = {
+  id: number | string
+  preapproval_id?: string
+  status?: string
+  payment?: { id?: number | string; status?: string }
+}
+
+// Suscripción a la que pertenece un pago, si es un cobro de suscripción
+export function preapprovalIdOfPayment(payment: MpPayment) {
+  const id = payment.point_of_interaction?.transaction_data?.subscription_id ?? payment.metadata?.preapproval_id
+  return id ? String(id) : null
+}
+
+// Fin del periodo que cubre un cobro hecho en `paidAt` para el plan dado
+export function addPlanPeriod(paidAt: string, planKey: MpPlanKey) {
+  const date = new Date(paidAt)
+  if (Number.isNaN(date.getTime())) return null
+  const plan = MP_PLANS[planKey]
+  if (plan.frequencyType === 'days') date.setUTCDate(date.getUTCDate() + plan.frequency)
+  else date.setUTCMonth(date.getUTCMonth() + plan.frequency)
+  return date.toISOString()
 }
 
 type MpErrorPayload = { message?: string; error?: string }
@@ -128,6 +157,10 @@ export function getMpSubscription(id: string) {
 
 export function getMpPayment(id: string) {
   return mpRequest<MpPayment>(`/v1/payments/${encodeURIComponent(id)}`)
+}
+
+export function getMpAuthorizedPayment(id: string) {
+  return mpRequest<MpAuthorizedPayment>(`/authorized_payments/${encodeURIComponent(id)}`)
 }
 
 export function cancelMpSubscription(id: string) {
