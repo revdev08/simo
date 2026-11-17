@@ -1,4 +1,6 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
 import type { Question, ReportQuestion } from './question-types'
 import bancoOriginal from '@/questions.json'
 import empleoPublico from '@/data/preguntas/empleo-publico.json'
@@ -124,6 +126,27 @@ function toClient(q: Question): Question {
 
 export function getPracticeQuestions(): Question[] {
   return BANCO.filter(isActive).map(toClient)
+}
+
+// El banco pesa ~10 MB en JSON: en vez de incrustarlo en el HTML del panel en cada visita, el navegador lo
+// descarga de /api/questions comprimido y lo guarda en su caché hasta que el banco cambie (cambia la versión).
+// Se arma una sola vez por instancia del servidor.
+let practiceBundle: { version: string; json: string; gzip: Buffer } | null = null
+
+export function getPracticeQuestionsBundle() {
+  if (!practiceBundle) {
+    const json = JSON.stringify(getPracticeQuestions())
+    practiceBundle = {
+      version: createHash('sha256').update(json).digest('hex').slice(0, 16),
+      json,
+      gzip: gzipSync(json, { level: 9 }),
+    }
+  }
+  return practiceBundle
+}
+
+export function getPracticeQuestionsVersion() {
+  return getPracticeQuestionsBundle().version
 }
 
 export function getReportQuestions(): ReportQuestion[] {

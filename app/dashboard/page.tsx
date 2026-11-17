@@ -2,8 +2,8 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import { createSupabaseClient } from '@/lib/supabase'
 import { isPremium } from '@/lib/premium'
-import { getPracticeQuestions } from '@/lib/questions'
-import StudyApp from '@/components/study/StudyApp'
+import { getPracticeQuestionsVersion } from '@/lib/questions'
+import StudyAppLoader from '@/components/study/StudyAppLoader'
 import PurchaseTracker from '@/components/PurchaseTracker'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { syncMercadoPagoSubscription } from '@/lib/syncMercadoPagoSubscription'
@@ -95,7 +95,7 @@ export default async function DashboardPage(props: DashboardProps) {
     <DashboardShell email={email} name={user?.firstName} subscription={isUserPremium ? 'active' : 'pending'}>
       {isUserPremium && preapprovalId && <PurchaseTracker preapprovalId={preapprovalId} planId={planId} />}
       {isUserPremium ? (
-        <StudyApp questions={getPracticeQuestions()} userName={user?.firstName} />
+        <StudyAppLoader version={getPracticeQuestionsVersion()} userName={user?.firstName} />
       ) : (
         <div className="max-w-xl mx-auto mt-6 sm:mt-12 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-10 text-center animate-enter">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-500/15 mb-5">
