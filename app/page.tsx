@@ -17,7 +17,7 @@ const AVISO_DIAN: AvisoPortada = {
 }
 const AVISO_DOCENTE: AvisoPortada = {
   href: '/concurso-docente',
-  texto: 'Concurso docente 2026: más de 28.000 vacantes. Qué estudiar según tu área',
+  texto: 'Concurso docente 2026: 31.211 vacantes. Qué estudiar según tu área',
 }
 // Después de la prueba de la DIAN (8 de noviembre de 2026, hora de Colombia) solo queda el aviso docente
 const FIN_AVISO_DIAN = Date.parse('2026-11-09T05:00:00Z')

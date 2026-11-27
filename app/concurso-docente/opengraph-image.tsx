@@ -7,7 +7,7 @@ export const contentType = 'image/png'
 export default function Image() {
   return imagenDocente({
     titulo: 'Vacantes, prueba y qué estudiar según tu área',
-    dato: 'Más de 28.000 vacantes',
+    dato: '31.211 vacantes',
     detalle: 'Temario por cargo, documentos del MEN y simulacro · simotest.com',
   })
 }

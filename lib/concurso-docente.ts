@@ -359,7 +359,8 @@ export const AREAS_DOCENTES: AreaDocente[] = [
 // Normas comunes a todos los cargos docentes
 export const REFERENTES_COMUNES: Referente[] = [MEN.ley115, MEN.dl1278, MEN.res3842, MEN.guia49]
 
-// Vacantes por cargo o área en los proyectos de acuerdo (de mayor a menor)
+// Vacantes por cargo o área en los proyectos de acuerdo de agosto (de mayor a menor). Los acuerdos en firme
+// suman 31.211; el desglose en firme de cada empleo está en la OPEC de SIMO.
 export const VACANTES_POR_AREA: { area: string; vacantes: number; slug?: string }[] = [
   { area: 'Primaria', vacantes: 8059, slug: 'primaria' },
   { area: 'Preescolar', vacantes: 3723, slug: 'preescolar' },
@@ -389,11 +390,11 @@ export const VACANTES_POR_AREA: { area: string; vacantes: number; slug?: string 
 export const FAQ_DOCENTE: { q: string; a: string }[] = [
   {
     q: '¿Cuándo son las inscripciones del concurso docente 2026?',
-    a: 'La CNSC publicó los proyectos de acuerdo y la oferta preliminar de empleos el 19 de agosto de 2026, pero aún no fija fechas oficiales. Según la prensa, las inscripciones irían de diciembre de 2026 a febrero de 2027 y las pruebas serían en el segundo semestre de 2027.',
+    a: 'Las inscripciones para las 2.255 vacantes reservadas a personas con discapacidad van del 23 de noviembre de 2026 al 15 de enero de 2027 y son gratis con el certificado de discapacidad (Resolución 11673 de la CNSC). Para las demás vacantes la CNSC aún no fija fechas, y tampoco para la prueba escrita.',
   },
   {
     q: '¿Cuántas vacantes tiene el concurso docente?',
-    a: 'La CNSC anunció más de 28.000 vacantes. Los 90 proyectos de acuerdo suman 28.001: primaria tiene 8.059, preescolar 3.723, matemáticas 1.945, orientador 1.892 e inglés 1.798.',
+    a: '31.211 vacantes definitivas en 90 entidades, según los acuerdos de convocatoria del 21 de octubre de 2026 y el ajuste de Riohacha del 19 de noviembre. De ellas, 2.255 están reservadas para personas con discapacidad. En los proyectos de agosto, primaria tenía 8.059, preescolar 3.723, matemáticas 1.945, orientador 1.892 e inglés 1.798; la cifra en firme de tu empleo está en la OPEC de SIMO.',
   },
   {
     q: '¿Qué evalúa la prueba escrita del concurso docente?',
@@ -405,7 +406,7 @@ export const FAQ_DOCENTE: { q: string; a: string }[] = [
   },
   {
     q: '¿Cuánto pesa cada prueba?',
-    a: 'Para docentes: aptitudes y competencias básicas 55 %, psicotécnica 5 %, valoración de antecedentes 30 % y entrevista 10 %. Para directivos: 55 %, 10 %, 25 % y 10 %. Son los pesos de los proyectos de acuerdo; los definitivos estarán en los acuerdos en firme.',
+    a: 'Para docentes: aptitudes y competencias básicas 55 %, psicotécnica 5 %, valoración de antecedentes 30 % y entrevista 10 %. Para directivos: 55 %, 10 %, 25 % y 10 %. Son los pesos de los proyectos de acuerdo; confírmalos en el acuerdo de tu entidad, que la CNSC ya publicó.',
   },
   {
     q: '¿Qué debo estudiar para el concurso docente?',

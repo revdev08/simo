@@ -12,7 +12,7 @@ import { COMPONENTES_PRUEBA, MODULOS_COMUNES } from './componentes'
 export const metadata = pageMetadata({
   title: 'Concurso docente 2026: vacantes, prueba y cómo prepararte',
   description:
-    'Concurso docente 2026 de la CNSC: más de 28.000 vacantes por área, qué evalúa la prueba, puntaje mínimo, pesos, temario por cargo y simulacro con preguntas de práctica.',
+    'Concurso docente 2026 de la CNSC: 31.211 vacantes, inscripciones, qué evalúa la prueba, qué evalúa la prueba, puntaje mínimo, pesos, temario por cargo y simulacro con preguntas de práctica.',
   path: '/concurso-docente',
   imagenPropia: true,
 })
@@ -61,8 +61,8 @@ export default function ConcursoDocentePage() {
                 <dt className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                   <Users className="w-3.5 h-3.5" aria-hidden /> Vacantes
                 </dt>
-                <dd className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">Más de 28.000</dd>
-                <dd className="mt-1 text-xs text-slate-500 dark:text-slate-400">28.001 en los 90 proyectos de acuerdo de la CNSC.</dd>
+                <dd className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">31.211</dd>
+                <dd className="mt-1 text-xs text-slate-500 dark:text-slate-400">Definitivas en 90 entidades; 2.255 reservadas para personas con discapacidad.</dd>
               </div>
               <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
                 <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">Puntaje mínimo</dt>
@@ -181,7 +181,8 @@ export default function ConcursoDocentePage() {
               </table>
             </div>
             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Suma de los proyectos de acuerdo publicados el 19 de agosto de 2026. Pueden cambiar en los acuerdos en firme.
+              Desglose de los proyectos de acuerdo del 19 de agosto de 2026 (28.001 vacantes). Los acuerdos en firme suman 31.211: consulta la
+              cifra de tu empleo en la OPEC de SIMO.
             </p>
           </section>
 

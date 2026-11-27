@@ -44,7 +44,7 @@ export default async function AreaDocentePage({ params }: Props) {
   const faqs = [
     {
       q: `¿Cuántas vacantes hay para ${a.cargo} en el concurso 2026?`,
-      a: `Los proyectos de acuerdo de la CNSC suman ${formato.format(a.vacantes)} vacantes${a.vacantesDetalle ? ` (${a.vacantesDetalle.replace(/\.$/, '')})` : ''}. La cifra puede cambiar en los acuerdos en firme.`,
+      a: `Los proyectos de acuerdo de la CNSC suman ${formato.format(a.vacantes)} vacantes${a.vacantesDetalle ? ` (${a.vacantesDetalle.replace(/\.$/, '')})` : ''}. Es la cifra de los proyectos de agosto: los acuerdos en firme del 21 de octubre suman 31.211 vacantes en total, y la cifra definitiva de tu empleo está en la OPEC de SIMO.`,
     },
     {
       q: `¿Qué evalúa la prueba para ${a.cargo}?`,
@@ -257,8 +257,8 @@ export default async function AreaDocentePage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
-              SIMO Test es una plataforma de preparación independiente: no somos la CNSC ni el Ministerio de Educación. Datos revisados el 11
-              de octubre de 2026; confirma siempre en SIMO y en el sitio de la CNSC.
+              SIMO Test es una plataforma de preparación independiente: no somos la CNSC ni el Ministerio de Educación. Datos revisados el 26
+              de noviembre de 2026; confirma siempre en SIMO y en el sitio de la CNSC.
             </p>
           </nav>
         </div>

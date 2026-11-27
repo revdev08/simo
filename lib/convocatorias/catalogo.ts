@@ -1,11 +1,11 @@
 // Catálogo de convocatorias grandes con su plan de estudio.
-// Datos verificados en las fuentes oficiales de la CNSC el 11 de octubre de 2026 (ver `fuentes` de cada una).
+// Datos verificados en los avisos oficiales de la CNSC el 26 de noviembre de 2026 (ver `fuentes` de cada una).
 // La Procuraduría no concursa por la CNSC: sus datos salen de sus documentos y, donde se indica, de la prensa.
 // Los pesos de los módulos son una sugerencia de estudio de SIMO TEST, no el peso oficial de cada tema.
 import type { ModuloPlan } from './plan'
 import type { Convocatoria, PruebaConvocatoria } from './tipos'
 
-const REVISADO = '2026-10-11'
+const REVISADO = '2026-11-26'
 
 // Prueba estándar del sistema general de carrera en los acuerdos de 2026
 const PRUEBAS_SISTEMA_GENERAL: PruebaConvocatoria[] = [
@@ -43,17 +43,17 @@ export const CONVOCATORIAS: Convocatoria[] = [
   {
     slug: 'dian-2676',
     nombre: 'DIAN 2676',
-    titulo: 'Concurso DIAN 2676: qué estudiar para la prueba del 8 de noviembre',
+    titulo: 'Concurso DIAN 2676: resultados, reclamaciones y plan de estudio',
     entidad: 'DIAN · Sistema Específico de Carrera',
     ejesAyuda: 'Los ejes exactos de tu prueba los publica el operador en su sitio, con tu número de inscripción.',
     vacantes: 1850,
     vacantesNota: '743 de ascenso y 1.107 de ingreso en el Acuerdo 21 de 2025. La CNSC anunció después 1.142 de ingreso.',
     niveles: 'Profesional (Gestor e Inspector), técnico (Analista) y asistencial (Facilitador)',
-    estado: 'Prueba escrita el domingo 8 de noviembre de 2026, en una sesión de 5 horas.',
-    fechaPrueba: '2026-11-08',
+    estado:
+      'La prueba escrita se aplicó el 8 de noviembre de 2026. Los resultados salieron el 20 de noviembre en SIMO y las reclamaciones van del 23 al 27 de noviembre, hasta las 11:59 p. m., solo por SIMO. La fecha de las respuestas a las reclamaciones aún no se anuncia.',
     revisado: REVISADO,
     resumen:
-      'El concurso más urgente del año: más de 113.000 inscritos en ingreso para las vacantes de la DIAN. La prueba funcional es eliminatoria con 70 puntos y solo evalúa normas expedidas antes del 19 de junio de 2026.',
+      'Más de 113.000 inscritos en ingreso compitieron por las vacantes de la DIAN. La prueba funcional es eliminatoria con 70 puntos y solo evalúa normas expedidas antes del 19 de junio de 2026. Si quedaste cerca del mínimo, revisa tus resultados y decide si reclamas dentro del plazo.',
     pruebas: [
       { nombre: 'Competencias funcionales', peso: 65, caracter: 'Eliminatoria', minimo: 70 },
       { nombre: 'Competencias comportamentales', peso: 15, caracter: 'Clasificatoria' },
@@ -128,7 +128,10 @@ export const CONVOCATORIAS: Convocatoria[] = [
         label: 'Guía de orientación para las pruebas escritas',
         url: 'https://www.cnsc.gov.co/sites/default/files/2026-10/dian-2676_guia_orientacion_aspirante_presentacion-pruebas-escritas_0.pdf',
       },
-      { label: 'Avisos del proceso DIAN 2676', url: 'https://www.cnsc.gov.co/convocatorias/dian-2676?field_tipo_de_contenido_convocat_target_id=64' },
+      {
+        label: 'Aviso del 12 de noviembre: resultados y reclamaciones (avisos del proceso DIAN 2676)',
+        url: 'https://www.cnsc.gov.co/convocatorias/dian-2676?field_tipo_de_contenido_convocat_target_id=64',
+      },
     ],
   },
   {
@@ -137,13 +140,12 @@ export const CONVOCATORIAS: Convocatoria[] = [
     titulo: 'Concurso docente 2026: plan de estudio para docentes y directivos',
     entidad: 'Entidades territoriales certificadas en educación',
     empleo: 'area',
-    vacantes: 28000,
-    vacantesAprox: true,
+    vacantes: 31211,
     vacantesNota:
-      'Suma de los 90 proyectos de acuerdo publicados por la CNSC el 19 de agosto de 2026 (28.001). Las áreas con más vacantes son primaria (8.059), preescolar (3.723), matemáticas (1.945), orientador (1.892) e inglés (1.798).',
+      'Vacantes definitivas en 90 entidades: 31.163 en los acuerdos de convocatoria del 21 de octubre de 2026, más 48 de Riohacha (Acuerdo 325 del 19 de noviembre). De ellas, 2.255 están reservadas para personas con discapacidad (Resolución 11673). En los proyectos de agosto, las áreas con más vacantes eran primaria, preescolar, matemáticas, orientador e inglés.',
     niveles: 'Docente de aula, docente orientador, coordinador, rector y director rural',
     estado:
-      'En planeación: la CNSC publicó los proyectos de acuerdo y la OPEC preliminar el 19 de agosto de 2026. Según la prensa, inscripciones entre diciembre de 2026 y febrero de 2027, y pruebas en el segundo semestre de 2027.',
+      'Acuerdos de convocatoria publicados el 21 de octubre de 2026. Inscripciones para las 2.255 vacantes reservadas a personas con discapacidad: del 23 de noviembre de 2026 al 15 de enero de 2027, gratis con el certificado. La CNSC aún no fija las inscripciones de las demás vacantes ni la fecha de la prueba.',
     revisado: REVISADO,
     resumen:
       'El concurso con más vacantes del país. La prueba eliminatoria, que se presenta en una sola sesión, tiene cuatro componentes: lectura crítica, razonamiento cuantitativo, competencias blandas (liderazgo, ética, trabajo en equipo y ciudadanía) y los conocimientos disciplinares y pedagógicos del cargo. La parte disciplinar depende del área.',
@@ -154,7 +156,7 @@ export const CONVOCATORIAS: Convocatoria[] = [
       { nombre: 'Entrevista', peso: 10, caracter: 'Clasificatoria' },
     ],
     pruebasNota:
-      'Pesos de los proyectos de acuerdo para docentes. Para directivos: mínimo de 70 en la eliminatoria, psicotécnica 10% y antecedentes 25%. La CNSC aún no publica cuántas preguntas trae cada componente; irá en la guía de orientación. Mientras tanto, el plan da más peso al saber disciplinar y pedagógico, como en el concurso de 2016.',
+      'Pesos de los proyectos de acuerdo para docentes; confírmalos en el acuerdo de tu entidad, ya publicado. Para directivos: mínimo de 70 en la eliminatoria, psicotécnica 10% y antecedentes 25%. La CNSC aún no publica cuántas preguntas trae cada componente; irá en la guía de orientación. Mientras tanto, el plan da más peso al saber disciplinar y pedagógico, como en el concurso de 2016.',
     perfiles: [
       {
         id: 'primaria',
@@ -358,10 +360,17 @@ export const CONVOCATORIAS: Convocatoria[] = [
       'No cubrimos educación religiosa ni ciencias económicas y políticas como áreas propias. La prueba psicotécnica no tiene respuestas correctas; la practicamos con las competencias blandas. Los pesos internos de la prueba se ajustarán cuando la CNSC publique la guía de orientación.',
     fuentes: [
       {
-        label: 'Proyectos de acuerdo y OPEC preliminar (CNSC)',
-        url: 'https://www.cnsc.gov.co/la-cnsc-publica-los-proyectos-de-acuerdo-el-anexo-tecnico-y-la-opec-preliminar-del-proceso-de',
+        label: 'Acuerdos de convocatoria y Anexo Técnico (CNSC)',
+        url: 'https://www.cnsc.gov.co/convocatorias/docentes-y-directivos-docentes-2026?field_tipo_de_contenido_convocat_target_id=65',
       },
-      { label: 'Estado de los procesos de la CNSC', url: 'https://www.cnsc.gov.co/conoce-el-estado-de-los-procesos-de-seleccion-que-adelanta-la-cnsc' },
+      {
+        label: 'Resolución 11673 de 2026: inscripciones de vacantes reservadas',
+        url: 'https://www.cnsc.gov.co/sites/default/files/2026-11/res-11673-del-6-de-noviembre-de-2026-inscripciones-pcd.pdf',
+      },
+      {
+        label: 'Avisos del proceso (ajuste de la OPEC a 31.211 vacantes)',
+        url: 'https://www.cnsc.gov.co/convocatorias/docentes-y-directivos-docentes-2026?field_tipo_de_contenido_convocat_target_id=64',
+      },
     ],
   },
   {
@@ -372,7 +381,8 @@ export const CONVOCATORIAS: Convocatoria[] = [
     vacantes: 3044,
     vacantesNota: 'En la modalidad abierta: 1.513 asistenciales, 161 técnicas y 904 profesionales.',
     niveles: 'Asistencial, técnico y profesional',
-    estado: 'Inscripciones cerradas. Sigue la verificación de requisitos mínimos; aún no hay fecha de pruebas.',
+    estado:
+      'Inscripciones cerradas y el proceso continúa. El 27 de noviembre de 2026 se publican las respuestas a las reclamaciones sobre el certificado de discapacidad; aún no hay fecha de pruebas.',
     revisado: REVISADO,
     resumen:
       'Hospitales públicos de todo el país, con la mitad de las vacantes en el nivel asistencial. Además del tronco de la función pública, pesa el sistema de salud: derechos de los usuarios, régimen de las ESE, calidad y habilitación.',
@@ -414,7 +424,8 @@ export const CONVOCATORIAS: Convocatoria[] = [
     vacantes: 3228,
     vacantesNota: 'Incluye 771 en la Secretaría de Integración Social y 510 en la Secretaría de Hacienda de Bogotá.',
     niveles: 'Profesional, técnico y asistencial',
-    estado: 'En divulgación. Las inscripciones se aplazaron al primer trimestre de 2027.',
+    estado:
+      'En divulgación, con jornadas presenciales en varias regiones. Las inscripciones se aplazaron al primer trimestre de 2027; aún no hay día exacto.',
     revisado: REVISADO,
     resumen:
       'Secretarías de Bogotá, gobernaciones y alcaldías de ocho departamentos. Todavía no abren inscripciones: es el mejor momento para empezar a estudiar.',
@@ -480,7 +491,8 @@ export const CONVOCATORIAS: Convocatoria[] = [
     vacantes: 1665,
     vacantesNota: 'UNP 940, INVIMA 467 y ADRES 172, entre otras.',
     niveles: 'Asesor, profesional, técnico y asistencial (sobre todo profesional)',
-    estado: 'Inscripciones cerradas. La verificación de requisitos está prevista entre diciembre de 2026 y febrero de 2027.',
+    estado:
+      'Inscripciones cerradas. La CNSC está contratando la universidad que hará la verificación de requisitos y las pruebas; aún no hay fechas.',
     revisado: REVISADO,
     resumen:
       'Seis entidades nacionales, con la Unidad Nacional de Protección y el INVIMA a la cabeza. Las pruebas vendrán después de la verificación de requisitos, en 2027.',
@@ -544,7 +556,8 @@ export const CONVOCATORIAS: Convocatoria[] = [
     vacantesAprox: true,
     vacantesNota: 'Cifra anunciada por la CNSC en agosto de 2026; luego se sumó la CDMB.',
     niveles: 'Profesional, técnico y asistencial',
-    estado: 'Convocatoria publicada. Las inscripciones se aplazaron y aún no hay fecha nueva.',
+    estado:
+      'Convocatoria publicada y en divulgación. Las inscripciones siguen aplazadas mientras rijan las medidas de la emergencia (hasta el 31 de diciembre de 2026); aún no hay fecha nueva.',
     revisado: REVISADO,
     resumen:
       'Las autoridades ambientales regionales de todo el país en un solo proceso. Como las inscripciones están aplazadas, hay tiempo para preparar el componente ambiental desde ya.',
@@ -707,8 +720,8 @@ export const CONVOCATORIAS: Convocatoria[] = [
       'Resolución 243 de 2026: 2.928 empleos de la planta permanente y 123 de la transitoria (la oferta inicial de la Resolución 076 era de 2.826). Según el certificado oficial de inscritos, hubo unas 295.600 inscripciones en las 389 convocatorias.',
     niveles: 'Asesor, ejecutivo, profesional, técnico, administrativo y operativo',
     estado:
-      'Inscripciones cerradas (7 al 18 de septiembre de 2026). Sigue la publicación de admitidos y no admitidos. La Procuraduría estima la prueba escrita para mayo de 2027; aún no hay fecha oficial.',
-    revisado: '2026-10-16',
+      'Inscripciones cerradas (7 al 18 de septiembre de 2026). El 30 de noviembre de 2026 se publican la decisión de las apelaciones y la lista definitiva de admitidos, en el portal del concurso. La Procuraduría estima la prueba escrita para mayo de 2027; aún no hay fecha oficial.',
+    revisado: '2026-11-26',
     resumen:
       'El concurso de la Procuraduría para su sistema especial de carrera (Decretos Ley 262 y 263 de 2000). Cada empleo trae unos conocimientos esenciales comunes: ofimática, atención al usuario, documentos de oficina, estructura y funciones de la Procuraduría, sistemas de gestión, gestión documental y gestión pública.',
     pruebas: [
@@ -760,6 +773,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
     faltantes:
       'Los conocimientos específicos dependen de cada empleo (por ejemplo, tributario, penal o contratación): búscalos con el plan por ejes. Las comportamentales de la Procuraduría siguen su propio diccionario de competencias, y las nuestras siguen el Decreto 815 de 2018.',
     fuentes: [
+      {
+        label: 'Cronograma de verificación de requisitos mínimos (Procuraduría y Universidad de Antioquia)',
+        url: 'https://www.procuraduria.gov.co/Documents/2026/Concurso-de-meritos/PUBLICACI%C3%93N%20CRONOGRAMA%20DE%20RESULTADOS%20DE%20VERIFICACI%C3%93N%20DE%20REQUISITOS%20M%C3%8DNIMOS.pdf',
+      },
+      { label: 'Portal del concurso', url: 'https://meritoconstruyendoexcelencia.com.co/' },
       { label: 'Resolución 076 de 2026: reglas del concurso (normograma de la Procuraduría)', url: 'https://apps.procuraduria.gov.co/normograma/compilacion/docs/resolucion_procuraduria_0076_2026.htm' },
       { label: 'Resolución 243 de 2026: oferta de 3.051 empleos', url: 'https://apps.procuraduria.gov.co/normograma/compilacion/docs/resolucion_procuraduria_0243_2026.htm' },
       { label: 'Resolución 212 de 2026: prueba de ejecución', url: 'https://apps.procuraduria.gov.co/normograma/compilacion/docs/resolucion_procuraduria_0212_2026.htm' },
